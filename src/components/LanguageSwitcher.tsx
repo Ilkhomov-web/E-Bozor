@@ -27,7 +27,7 @@ const LanguageSwitcher = () => {
 			<p
 				onClick={() => changeLanguage('uz')}
 				className={`cursor-pointer hover:opacity-100 duration-200 ${
-					locale === 'uz' ? 'opacity-100' : 'opacity-40'
+					locale === 'uz' ? 'text-primary' : 'text-secondary'
 				} font-medium`}
 			>
 				UZ
@@ -36,7 +36,7 @@ const LanguageSwitcher = () => {
 			<p
 				onClick={() => changeLanguage('ru')}
 				className={`cursor-pointer hover:opacity-100 duration-200 ${
-					locale === 'ru' ? 'opacity-100' : 'opacity-40'
+					locale === 'ru' ? 'text-primary' : 'text-secondary'
 				} font-medium`}
 			>
 				RU

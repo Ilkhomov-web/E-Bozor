@@ -1,15 +1,15 @@
-import { use } from "react";
-import { setRequestLocale } from "next-intl/server";
-import HomeIndex from "@/components/pages/HomeIndex";
+import Home from '@/components/pages/home'
+import { setRequestLocale } from 'next-intl/server'
+import { use } from 'react'
 
 export default function HomePage({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>
 }) {
-  const { locale } = use(params);
-  // Enable static rendering
-  setRequestLocale(locale);
+	const { locale } = use(params)
+	// Enable static rendering
+	setRequestLocale(locale)
 
-  return <HomeIndex />;
+	return <Home />
 }

@@ -5,28 +5,32 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-	--font-geist-mono: 'Geist Mono', monospace;
+	--font-roboto: Roboto, sans-serif;
 
-	--color-white: #fff;
-	--color-accent: #fab457;
-	--color-primary: #333;
-	--color-secondary: #242424;
+	--color-white: #ffffff;
+	--color-accent: #66bb6a;
+	--color-primary: #263238;
+	--color-secondary: #546e7a;
 	--color-text: #575f73;
+	--color-text-blue-gray-500: #607d8b;
 
-	--color-border: #f3f3f3;
-	--color-bg: #fafafa;
+	--color-border: #cfd8dc;
+	--color-bg: #eceff180;
+	--color-bg-primary: #607d8b1a;
 	--color-bg-secondary: #fffdfc;
 }
 
 :root {
-	--white: #fff;
-	--accent: #fab457;
-	--primary: #333;
-	--secondary: #242424;
+	--white: #ffffff;
+	--accent: #66bb6a;
+	--primary: #263238;
+	--secondary: #546e7a;
 	--text: #575f73;
+	--color-text-blue-gray-500: #607d8b;
 
-	--border: #f3f3f3;
-	--bg: #fafafa;
+	--border: #cfd8dc;
+	--bg: #eceff180;
+	--bg-primary: #607d8b1a;
 	--bg-secondary: #fffdfc;
 }
 
@@ -63,4 +67,8 @@
 		background: var(--bg);
 		font-family: var(--font-geist-mono);
 	}
+}
+
+.bg-gradient-to-tr {
+	background-image: linear-gradient(to top right, #43a047, #66bb6a);
 }

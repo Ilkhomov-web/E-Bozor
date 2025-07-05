@@ -23,7 +23,7 @@ export default function Header() {
 		}
 	}
 	return (
-		<header className='flex items-center justify-between px-6 py-4 border-b border-border'>
+		<header className='flex flex-col-reverse justify-between gap-6 md:flex-row md:items-center'>
 			<div className=''>
 				<Breadcrumb links={breadcrumbLinks()} />
 			</div>
