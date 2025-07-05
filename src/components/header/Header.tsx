@@ -19,7 +19,10 @@ export default function Header() {
 					{ label: 'Map', link: '/map' },
 				]
 			default:
-				return [{ label: 'Markets', link: '/' }]
+				return [
+					{ label: 'Tula', link: '/' },
+					{ label: 'Markets', link: '/' },
+				]
 		}
 	}
 	return (
