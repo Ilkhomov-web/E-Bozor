@@ -1,5 +1,13 @@
+import MarketContent from './MarketContent'
+import MarketMenu from './MarketMenu'
+
 const Home = () => {
-	return <div className='text-primary'>lorem1500</div>
+	return (
+		<>
+			<MarketMenu />
+			<MarketContent />
+		</>
+	)
 }
 
 export default Home

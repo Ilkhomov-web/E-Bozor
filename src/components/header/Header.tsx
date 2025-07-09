@@ -21,7 +21,7 @@ export default function Header() {
 			default:
 				return [
 					{ label: 'Tula', link: '/' },
-					{ label: 'Markets', link: '/' },
+					{ label: 'Shop', link: '/' },
 				]
 		}
 	}
@@ -34,9 +34,9 @@ export default function Header() {
 			<div className='flex items-center gap-4'>
 				<LanguageSwitcher />
 
-				{/* <div className='flex items-center justify-center min-w-5 min-h-5 rounded-full'>
+				<div className='flex items-center justify-center min-w-5 min-h-5 rounded-full'>
 					S
-				</div> */}
+				</div>
 			</div>
 		</header>
 	)

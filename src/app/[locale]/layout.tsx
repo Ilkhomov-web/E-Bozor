@@ -56,7 +56,7 @@ export default async function RootLayout({
 							</div>
 
 							<div className='mt-8 flex-1 overflow-y-auto rounded-xl'>
-								<div className='min-h-fit bg-white border border-border shadow-sm px-4 py-4 rounded-xl'>
+								<div className='min-h-fit bg-white border border-border shadow-sm rounded-xl'>
 									{children}
 								</div>
 							</div>
