@@ -1,6 +1,6 @@
 'use client'
 import { Calendar, Edit, Plus, Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 interface MarketData {
 	id: number
@@ -33,6 +33,11 @@ const MarketDataTable = () => {
 	const [selectedMonth, setSelectedMonth] = useState<number>(
 		new Date().getMonth() + 1
 	)
+	const [isMounted, setIsMounted] = useState(false)
+
+	useEffect(() => {
+		setIsMounted(true)
+	}, [])
 
 	// Sample data with dates for different periods
 	const allData: { [key: string]: MarketData[] } = {
@@ -131,7 +136,9 @@ const MarketDataTable = () => {
 	const [data, setData] = useState<MarketData[]>(getCurrentData())
 
 	const formatNumber = (num: number): string => {
-		return num.toLocaleString('uz-UZ')
+		return isMounted
+			? num.toLocaleString('uz-UZ')
+			: num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 	}
 
 	const formatCurrency = (amount: number): string => {
@@ -151,8 +158,12 @@ const MarketDataTable = () => {
 		unpaidAmount: data.reduce((sum, row) => sum + row.unpaid.amount, 0),
 	}
 
-	const totalPaidPercentage = (totals.paidAmount / totals.totalAmount) * 100
-	const totalUnpaidPercentage = (totals.unpaidAmount / totals.totalAmount) * 100
+	const totalPaidPercentage =
+		totals.totalAmount > 0 ? (totals.paidAmount / totals.totalAmount) * 100 : 0
+	const totalUnpaidPercentage =
+		totals.totalAmount > 0
+			? (totals.unpaidAmount / totals.totalAmount) * 100
+			: 0
 
 	const getCurrentMonthName = () => {
 		const months = [
@@ -197,6 +208,18 @@ const MarketDataTable = () => {
 			{ value: 12, label: 'Декабрь' },
 		]
 		return months
+	}
+
+	if (!isMounted) {
+		return (
+			<div className='space-y-6'>
+				<div className='bg-white rounded-lg border border-border p-6'>
+					<div className='h-96 flex items-center justify-center'>
+						<div className='animate-pulse text-gray-500'>Loading data...</div>
+					</div>
+				</div>
+			</div>
+		)
 	}
 
 	return (
@@ -336,7 +359,7 @@ const MarketDataTable = () => {
 										<td className='border border-gray-200 px-3 py-2 text-center font-medium'>
 											{row.no}
 										</td>
-										<td className='border border-gray-200 px-3 py-2 text-left text-nowrap'>
+										<td className='border border-gray-200 px-3 py-2 text-left'>
 											{row.name}
 										</td>
 										<td className='border border-gray-200 px-3 py-2 text-center'>
@@ -354,27 +377,21 @@ const MarketDataTable = () => {
 										<td className='border border-gray-200 px-3 py-2 text-right font-semibold'>
 											{formatCurrency(row.totalAmount)}
 										</td>
-										{/* Тўланди - Сони */}
 										<td className='border border-gray-200 px-3 py-2 text-center bg-green-50'>
 											{formatNumber(row.paid.count)}
 										</td>
-										{/* Тўланди - Суммаси */}
 										<td className='border border-gray-200 px-3 py-2 text-right bg-green-50'>
 											{formatCurrency(row.paid.amount)}
 										</td>
-										{/* Тўланди - Фоиз */}
 										<td className='border border-gray-200 px-3 py-2 text-center bg-green-50'>
 											<span>{row.paid.percentage}%</span>
 										</td>
-										{/* Тўланмаган - Сони */}
 										<td className='border border-gray-200 px-3 py-2 text-center bg-red-50'>
 											{formatNumber(row.unpaid.count)}
 										</td>
-										{/* Тўланмаган - Суммаси */}
 										<td className='border border-gray-200 px-3 py-2 text-right bg-red-50'>
 											{formatCurrency(row.unpaid.amount)}
 										</td>
-										{/* Тўланмаган - Фоиз */}
 										<td className='border border-gray-200 px-3 py-2 text-center bg-red-50'>
 											<span>{row.unpaid.percentage}%</span>
 										</td>
@@ -393,11 +410,12 @@ const MarketDataTable = () => {
 
 								{/* Total Row */}
 								<tr className='font-semibold border-t border-border'>
-									<td className='border border-gray-200 px-3 py-2' />
-									<td className='border border-gray-200 px-3 py-2 text-center text-gray-800'>
+									<td
+										className='border border-gray-200 px-3 py-2 text-center text-gray-800'
+										colSpan={2}
+									>
 										Жами
 									</td>
-
 									<td className='border border-gray-200 px-3 py-2 text-center text-gray-800'>
 										{formatNumber(totals.totalResidents)}
 									</td>
