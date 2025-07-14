@@ -1,16 +1,24 @@
-import { Container } from '@/components/Container'
-import DataTable from './Table'
+'use client'
+import { useSearchParams } from 'next/navigation'
+import MarketBlock from './MarketBlock'
+import ServicesBlock from './ServicesBlock'
+import ShelftBlock from './ShelftBlock'
 
 const MarketContent = () => {
-	return (
-		<div className='py-6'>
-			<Container>
-				<div className='flex flex-col gap-5'>
-					<DataTable />
-				</div>
-			</Container>
-		</div>
-	)
+	const searchParams = useSearchParams()
+	const active = searchParams.get('blocks')
+
+	switch (active) {
+		case 'market':
+			return <MarketBlock />
+		case 'shelf':
+			return <ShelftBlock />
+		case 'services':
+			return <ServicesBlock />
+
+		default:
+			return <MarketBlock />
+	}
 }
 
 export default MarketContent
