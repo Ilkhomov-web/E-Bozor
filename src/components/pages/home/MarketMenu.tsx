@@ -14,7 +14,7 @@ const MarketMenu = () => {
 		router.push(`?${params.toString()}`)
 	}
 	return (
-		<div className='flex justify-between items-center border-border border-b-2'>
+		<div className='flex justify-between items-center border-border border-b'>
 			{marketLinks.map(link => (
 				<Link
 					href={`?blocks=${link.href}`}
