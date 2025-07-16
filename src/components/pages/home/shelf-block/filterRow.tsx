@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/button";
 
 interface Props {
   selectedPeriod: "daily" | "monthly" | "yearly";
-  date: Date | undefined;
-  setDate: React.Dispatch<React.SetStateAction<Date | undefined>>;
+  currentDate: Date | undefined;
+  comparedDate: Date | undefined;
   currentYear: number;
   currentMonth: number;
   comparedYear: number;
@@ -20,50 +20,79 @@ interface Props {
   setCurrentMonth: React.Dispatch<React.SetStateAction<number>>;
   setComparedYear: React.Dispatch<React.SetStateAction<number>>;
   setComparedMonth: React.Dispatch<React.SetStateAction<number>>;
+  setCurrentDate: React.Dispatch<React.SetStateAction<Date | undefined>>;
+  setComparedDate: React.Dispatch<React.SetStateAction<Date | undefined>>;
 }
 
 const FilterRow: React.FC<Props> = ({
   selectedPeriod,
-  date,
-  setDate,
+  currentDate,
+  comparedDate,
   currentYear,
   currentMonth,
   comparedYear,
   comparedtMonth,
+  setCurrentDate,
+  setComparedDate,
   setCurrentYear,
   setCurrentMonth,
   setComparedYear,
   setComparedMonth,
 }) => {
+  const changeDate = (days: number, date: Date | undefined, type: string) => {
+    const newDate = date ? new Date(date) : new Date();
+    newDate.setDate(newDate.getDate() + days);
+    if (type === "current") {
+      setCurrentDate(newDate);
+    } else if (type === "compared") {
+      setComparedDate(newDate);
+    }
+  };
 
   return (
-    <div className="flex justify-between items-center bg-white rounded-lg border border-border p-6 mb-6">
-      <div className="flex items-center gap-3">
-        <CalendarIcon size={20} className="text-gray-500" />
-        <h2 className="text-lg font-semibold text-gray-900">
-          Санаси бўйича фильтр
-        </h2>
-      </div>
+    <div className="bg-white rounded-lg border border-border p-6 mb-6">
       <div className="flex gap-2">
         {selectedPeriod === "daily" && (
           <div className="flex gap-2">
-            <div className="flex border border-border">
-              <Button className="rounded-none" variant={"secondary"}>
-                <ChevronLeft />
-              </Button>
-              <Calendar22 date={date} setDate={setDate} />
-              <Button className="rounded-none" variant={"secondary"}>
-                <ChevronRight />
-              </Button>
+            <div>
+              <p>сана</p>
+              <div className="flex border border-border rounded-sm overflow-hidden">
+                <Button
+                  onClick={() => changeDate(-1, currentDate, "current")}
+                  className="rounded-none"
+                  variant={"secondary"}
+                >
+                  <ChevronLeft />
+                </Button>
+                <Calendar22 date={currentDate} setDate={setCurrentDate} />
+                <Button
+                  onClick={() => changeDate(1, currentDate, "current")}
+                  className="rounded-none"
+                  variant={"secondary"}
+                >
+                  <ChevronRight />
+                </Button>
+              </div>
             </div>
-            <div className="flex border border-border">
-              <Button className="rounded-none" variant={"secondary"}>
-                <ChevronLeft />
-              </Button>
-              <Calendar22 date={date} setDate={setDate} />
-              <Button className="rounded-none" variant={"secondary"}>
-                <ChevronRight />
-              </Button>
+            <div>
+              <p>таққослаш санаси</p>
+              <div className="flex border border-border rounded-sm overflow-hidden">
+                <Button
+                  onClick={() => changeDate(-1, comparedDate, "compared")}
+                  className="rounded-none"
+                  variant={"secondary"}
+                >
+                  <ChevronLeft />
+                </Button>
+                <Calendar22 date={comparedDate} setDate={setComparedDate} />
+                <Button
+                  onClick={() => changeDate(1, comparedDate, "compared")}
+                  className="rounded-none"
+                  variant={"secondary"}
+                >
+                  <ChevronRight className="text-[20px]" />
+                </Button>
+              </div>
             </div>
           </div>
         )}

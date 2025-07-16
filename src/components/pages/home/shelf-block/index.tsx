@@ -6,12 +6,15 @@ import FilterRow from "./filterRow";
 
 const ShelftBlock = () => {
   const getDate = new Date();
-  const [date, setDate] = useState<Date | undefined>(getDate);
+  const [currentDate, setCurrentDate] = useState<Date | undefined>(getDate);
+  const [comparedDate, setComparedDate] = useState<Date | undefined>(getDate);
   const [currentYear, setCurrentYear] = useState<number>(getDate.getFullYear());
   const [currentMonth, setCurrentMonth] = useState<number>(getDate.getMonth() + 1);
   const [comparedYear, setComparedYear] = useState<number>(getDate.getFullYear());
   const [comparedMonth, setComparedMonth] = useState<number>(getDate.getMonth());
   const [selectedPeriod, setSelectedPeriod] = useState<"daily" | "monthly" | "yearly">("daily");
+
+  console.log(getDate);
   
   return (
     <Container>
@@ -156,12 +159,14 @@ const ShelftBlock = () => {
       </div>
       <FilterRow
         selectedPeriod={selectedPeriod}
-        date={date}
-        setDate={setDate}
+        currentDate={currentDate}
+        comparedDate={comparedDate}
         currentYear={currentYear}
         currentMonth={currentMonth}
         comparedYear={comparedYear}
         comparedtMonth={comparedMonth}
+        setCurrentDate={setCurrentDate}
+        setComparedDate={setComparedDate}
         setCurrentYear={setCurrentYear}
         setCurrentMonth={setCurrentMonth}
         setComparedYear={setComparedYear}

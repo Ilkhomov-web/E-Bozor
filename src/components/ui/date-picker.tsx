@@ -21,9 +21,9 @@ export function Calendar22({ date, setDate }: Props) {
   console.log(date);
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 border-x border-border">
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger className="rounded-none border-border" asChild>
+        <PopoverTrigger className="rounded-none border-none" asChild>
           <Button
             variant="outline"
             id="date"

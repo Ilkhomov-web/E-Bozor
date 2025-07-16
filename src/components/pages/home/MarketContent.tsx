@@ -1,7 +1,7 @@
 'use client'
 import { useSearchParams } from 'next/navigation'
 import MarketBlock from './MarketBlock'
-import ShelftBlock from './ShelftBlock'
+import ShelftBlock from './shelf-block'
 import ServicesBlock from './services-block'
 
 const MarketContent = () => {
