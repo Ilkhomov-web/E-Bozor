@@ -5,7 +5,6 @@ import * as React from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
-import { Label } from '@/components/ui/label'
 import {
 	Popover,
 	PopoverContent,
@@ -18,9 +17,6 @@ export function FilterCalendar() {
 
 	return (
 		<div className='flex flex-col gap-3'>
-			<Label htmlFor='date' className='px-1'>
-				Date of birth
-			</Label>
 			<Popover open={open} onOpenChange={setOpen}>
 				<PopoverTrigger asChild>
 					<Button
