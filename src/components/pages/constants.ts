@@ -8,6 +8,8 @@ export const marketLinks = [
   },
 ];
 
+export const currentTime = new Date()
+
 export const months = [
   { value: 1, label: "Январь" },
   { value: 2, label: "Февраль" },
@@ -25,3 +27,7 @@ export const months = [
 
 const currentYear = new Date().getFullYear()
 export const years = Array.from({ length: 5 }, (_, i) => Number(currentYear - i))
+
+export const paymentLink = [
+  
+]
