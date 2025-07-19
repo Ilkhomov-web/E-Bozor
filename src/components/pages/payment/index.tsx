@@ -63,7 +63,7 @@ const Payment = () => {
               Ёймалар
             </Button>
             <Button
-              onClick={() => setSelectedPayment("boshqa")}
+              onClick={() => handleSelectPayment("boshqa")}
               className={`rounded-[16px] flex-1 h-[41px] bg-transparent shadow-none hover:bg-transparent transition-colors cursor-pointer ${
                 selectedPayment === "boshqa" && "bg-bg hover:bg-bg"
               }`}
