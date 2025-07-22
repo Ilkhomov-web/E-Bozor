@@ -1,13 +1,18 @@
-import MarketContent from './MarketContent'
-import MarketMenu from './MarketMenu'
+"use client";
+import { useSearchParams } from "next/navigation";
+import MarketContent from "./MarketContent";
+import MarketMenu from "./MarketMenu";
 
 const Home = () => {
-	return (
-		<>
-			<MarketMenu />
-			<MarketContent />
-		</>
-	)
-}
+  const params = useSearchParams().get("stall");
+  console.log(params);
 
-export default Home
+  return (
+    <>
+      {!params && <MarketMenu />}
+      <MarketContent />
+    </>
+  );
+};
+
+export default Home;

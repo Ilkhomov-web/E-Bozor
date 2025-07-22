@@ -10,6 +10,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { format } from "date-fns";
 
 interface Props {
   date: Date | undefined;
@@ -21,16 +22,16 @@ export function Calendar22({ date, setDate }: Props) {
   console.log(date);
 
   return (
-    <div className="flex flex-col gap-3 border-x border-border">
+    <div className="flex flex-col w-[127px] gap-3 border-x border-border">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger className="rounded-none border-none" asChild>
           <Button
             variant="outline"
             id="date"
-            className="w-48 justify-between font-normal"
+            className="w-full justify-center font-normal text-[17px]"
           >
-            {date ? date.toLocaleDateString() : "Select date"}
-            <ChevronDownIcon />
+            {date ? format(date, "dd.MM.yyyy") : "Select date"}
+            {/* <ChevronDownIcon /> */}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto overflow-hidden p-0" align="start">
