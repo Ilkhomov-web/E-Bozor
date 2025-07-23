@@ -1,7 +1,15 @@
 import { stallData } from "@/components/pages/constants";
+import { useRouter, useSearchParams } from "next/navigation";
 import React from "react";
 
 const ShelfTable = () => {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const handleHistory = (item: any) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("history", item["тадбиркорлик субъекти"]);
+    router.push(`?${params.toString()}`);
+  };
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-collapse border border-gray-200">
@@ -52,7 +60,9 @@ const ShelfTable = () => {
                 {item.ҳисобланди}
               </td>
               <td className="border border-gray-200 px-2 py-2 text-center">
-                {item["тўланган (сўм)"]}
+                <p className="underline cursor-pointer" onClick={() => handleHistory(item)}>
+                  {item["тўланган (сўм)"]}
+                </p>
               </td>
               <td className="border border-gray-200 px-2 py-2 text-center">
                 {item["тадбиркорлик субъекти"]}{" "}
@@ -64,7 +74,9 @@ const ShelfTable = () => {
                 {item["маҳсулот номи"]}
               </td>
               <td className="border border-gray-200 px-2 py-2 text-center">
-                <span className="bg-red-500 text-white rounded-[8px] pb-[1px] px-2">банд</span>
+                <span className="bg-red-500 text-white rounded-[8px] pb-[1px] px-2">
+                  банд
+                </span>
               </td>
             </tr>
           ))}

@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRouter, useSearchParams } from "next/navigation";
+import PaymentHistory from "../payment-history";
 
 const Shelf = ({ params }: { params: string }) => {
   const [currentDate, setCurrentDate] = useState<Date | undefined>(new Date());
@@ -28,6 +29,7 @@ const Shelf = ({ params }: { params: string }) => {
   );
   const searchParams = useSearchParams()
   const router = useRouter()
+  const getHistory = useSearchParams().get('history')
 
   const changeDate = (days: number, date: Date | undefined, type: string) => {
     const newDate = date ? new Date(date) : new Date();
@@ -40,8 +42,8 @@ const Shelf = ({ params }: { params: string }) => {
   };
 
   const btns = [1,2,3,4,5,6,7]
-  const getParams = useSearchParams().get('page')
-  const page = getParams ? Number(getParams) : 1
+  const getPage = useSearchParams().get('page')
+  const page = getPage ? Number(getPage) : 1
 
   const handlePagination = (value: number) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -50,7 +52,7 @@ const Shelf = ({ params }: { params: string }) => {
     router.push(`?${params.toString()}`);
   };
 
-  return (
+  return !getHistory ? (
     <Container className="mt-7 mb-5">
       <p className="text-[22px] text-black font-semibold mb-5">
         "PASTDARG`OM MEVA-SABZAVOT DEHQON BOZORI" MCHJга қарашли полиз айвон
@@ -180,7 +182,7 @@ const Shelf = ({ params }: { params: string }) => {
         </div>
       </div>
     </Container>
-  );
+  ) : <PaymentHistory/>;
 };
 
 export default Shelf;
