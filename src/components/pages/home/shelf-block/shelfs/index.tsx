@@ -6,11 +6,7 @@ import Melon from "./Melon";
 import Bread from "./Bread";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/ui/button";
-import {
-  ChevronLeft,
-  ChevronRight,
-  CirclePlus,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, CirclePlus } from "lucide-react";
 import { Calendar22 } from "@/components/ui/date-picker";
 import {
   Select,
@@ -21,15 +17,24 @@ import {
 } from "@/components/ui/select";
 import { useRouter, useSearchParams } from "next/navigation";
 import PaymentHistory from "../payment-history";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import CreateShelf from "./CreateShelf";
 
 const Shelf = ({ params }: { params: string }) => {
   const [currentDate, setCurrentDate] = useState<Date | undefined>(new Date());
   const [comparedDate, setComparedDate] = useState<Date | undefined>(
     new Date()
   );
-  const searchParams = useSearchParams()
-  const router = useRouter()
-  const getHistory = useSearchParams().get('history')
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const getHistory = useSearchParams().get("history");
 
   const changeDate = (days: number, date: Date | undefined, type: string) => {
     const newDate = date ? new Date(date) : new Date();
@@ -41,13 +46,13 @@ const Shelf = ({ params }: { params: string }) => {
     }
   };
 
-  const btns = [1,2,3,4,5,6,7]
-  const getPage = useSearchParams().get('page')
-  const page = getPage ? Number(getPage) : 1
+  const btns = [1, 2, 3, 4, 5, 6, 7];
+  const getPage = useSearchParams().get("page");
+  const page = getPage ? Number(getPage) : 1;
 
   const handlePagination = (value: number) => {
     const params = new URLSearchParams(searchParams.toString());
-    const url = String(value)
+    const url = String(value);
     params.set("page", url);
     router.push(`?${params.toString()}`);
   };
@@ -79,22 +84,24 @@ const Shelf = ({ params }: { params: string }) => {
           >
             <ChevronLeft />
           </Button>
-          {btns?.map(item => (
+          {btns?.map((item) => (
             <Button
-            onClick={() => handlePagination(item)}
-            key={item}
-            className="rounded-[0px] w-8 h-[35px] border-gray-200 shadow-none"
-            variant={item === page ? "link" : 'outline'}
-          >
-            {item}
-          </Button>
+              onClick={() => handlePagination(item)}
+              key={item}
+              className="rounded-[0px] w-8 h-[35px] border-gray-200 shadow-none"
+              variant={item === page ? "link" : "outline"}
+            >
+              {item}
+            </Button>
           ))}
           <Button
-            onClick={() => handlePagination(page !== btns.length ? page + 1 : page)}
+            onClick={() =>
+              handlePagination(page !== btns.length ? page + 1 : page)
+            }
             className="rounded-[0px] w-8 h-[35px] border-gray-200 shadow-none"
             variant={"outline"}
           >
-            <ChevronRight/>
+            <ChevronRight />
           </Button>
         </div>
         <p className="text-">
@@ -174,15 +181,21 @@ const Shelf = ({ params }: { params: string }) => {
           </SelectContent>
         </Select>
 
-        <div className="flex-1 flex justify-end">
-          <Button className="h-9 flex items-center" variant={"link"}>
-            <CirclePlus />
-            <p className="mt-[-2px]">қўшиш</p>
-          </Button>
-        </div>
+        <div className="flex-1 flex justify-end"></div>
+        <Dialog>
+          <DialogTrigger>
+            <Button className="h-9 flex items-center" variant={"link"}>
+              <CirclePlus />
+              <p className="mt-[-2px]">қўшиш</p>
+            </Button>
+          </DialogTrigger>
+          <CreateShelf/>
+        </Dialog>
       </div>
     </Container>
-  ) : <PaymentHistory/>;
+  ) : (
+    <PaymentHistory />
+  );
 };
 
 export default Shelf;
