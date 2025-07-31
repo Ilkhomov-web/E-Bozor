@@ -183,13 +183,13 @@ const Shelf = ({ params }: { params: string }) => {
 
         <div className="flex-1 flex justify-end"></div>
         <Dialog>
-          <DialogTrigger>
+          <DialogTrigger asChild>
             <Button className="h-9 flex items-center" variant={"link"}>
               <CirclePlus />
               <p className="mt-[-2px]">қўшиш</p>
             </Button>
           </DialogTrigger>
-          <CreateShelf/>
+          <CreateShelf />
         </Dialog>
       </div>
     </Container>

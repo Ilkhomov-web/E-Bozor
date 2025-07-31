@@ -10,6 +10,18 @@ const ShelfTable = () => {
     params.set("history", item["тадбиркорлик субъекти"]);
     router.push(`?${params.toString()}`);
   };
+
+//   const totalRow = {
+//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
+//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
+//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
+//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
+//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
+//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
+//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
+//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
+//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
+//   }
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-collapse border border-gray-200">
