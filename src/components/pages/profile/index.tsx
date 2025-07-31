@@ -1,11 +1,11 @@
 import React from 'react'
 
-const MelonPage = () => {
+const Profile = () => {
   return (
 	<div>
-	  
+	  Profile
 	</div>
   )
 }
 
-export default MelonPage
+export default Profile

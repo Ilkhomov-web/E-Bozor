@@ -1,27 +1,13 @@
 import { stallData } from "@/components/pages/constants";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 const ShelfTable = () => {
-  const searchParams = useSearchParams();
   const router = useRouter();
   const handleHistory = (item: any) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("history", item["тадбиркорлик субъекти"]);
-    router.push(`?${params.toString()}`);
+    router.push(`/stall/history/${item["тадбиркорлик субъекти"]}`);
   };
 
-//   const totalRow = {
-//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
-//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
-//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
-//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
-//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
-//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
-//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
-//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
-//       ҳисобланди: stallData.reduce((a, b) => a + b.ҳисобланди, 0),
-//   }
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-collapse border border-gray-200">

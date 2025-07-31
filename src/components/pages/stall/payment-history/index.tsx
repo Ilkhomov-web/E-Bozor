@@ -1,11 +1,11 @@
 "use client";
 import { Container } from "@/components/Container";
-import { stallData } from "@/components/pages/constants";
-import { useSearchParams } from "next/navigation";
+import { useParams, usePathname, useSearchParams } from "next/navigation";
 import React from "react";
 
 const PaymentHistory = () => {
-  const name = useSearchParams().get("history");
+  const params = useParams();
+  const name = decodeURIComponent(params.subslug as string)
   const data = [1, 2, 3, 4, 4, 4, 3, 3, 5, 3];
   return (
     <Container className="mt-6 mb-5">

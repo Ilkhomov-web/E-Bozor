@@ -1,6 +1,6 @@
 import React from "react";
-import { shelfBlockData } from "../../constants";
 import { useRouter, useSearchParams } from "next/navigation";
+import { shelfBlockData } from "../constants";
 
 const TableBody = () => {
 	const router = useRouter();
@@ -28,9 +28,7 @@ const TableBody = () => {
 	};
 
 	const handleSelectStall = (value: string) => {
-		const params = new URLSearchParams(searchParams.toString());
-		params.set("stall", value);
-		router.push(`/?${params.toString()}`);
+		router.push(`/stall/${value}`);
 	};
 
 	return (

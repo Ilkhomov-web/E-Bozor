@@ -1,6 +1,6 @@
 import React from 'react'
 
-const AnotherShopPage = () => {
+const AnotherShopsPage = () => {
   return (
 	<div>
 	  
@@ -8,4 +8,4 @@ const AnotherShopPage = () => {
   )
 }
 
-export default AnotherShopPage
+export default AnotherShopsPage
