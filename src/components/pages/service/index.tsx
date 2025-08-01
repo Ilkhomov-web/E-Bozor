@@ -1,5 +1,5 @@
 import MarketMenu from "@/components/MarketMenu";
-import ServicesBlock from "../home/services-block";
+import ServicesBlock from "./_serviceComponents/ServicesBlock";
 
 const Service = () => {
 	return (

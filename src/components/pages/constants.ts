@@ -154,3 +154,55 @@ export const marketBlockData = [
 		},
 	},
 ];
+
+export const serviceData = [
+	{ no: 1, type: "Тош-тарозилар учун", number: 23, payment: 145000, paid: 139000 },
+	{ no: 2, type: "Аравачалар учун", number: 12, payment: 89000, paid: 87000 },
+	{
+		no: 3,
+		type: "Қ.қ.х ва маҳсулотни сақлаш: бозор ҳудудидаги расталарда ва очиқ жойларда (савдо ўрни ҳисоби билан)",
+		number: 37,
+		payment: 243000,
+		paid: 240500,
+	},
+	{ no: 4, type: "Автотураргоҳ", number: 48, payment: 120000, paid: 118000 },
+	{ no: 5, type: "Пойабзал таъмирлаш хизмати", number: 19, payment: 76000, paid: 75000 },
+	{ no: 6, type: "Ҳожатхона", number: 8, payment: 32000, paid: 31000 },
+	{ no: 7, type: "Кечки қоровул", number: 16, payment: 97000, paid: 95000 },
+	{ no: 8, type: "Автобозор", number: 22, payment: 165000, paid: 160000 },
+	{ no: 9, type: "Мол бозор", number: 35, payment: 189000, paid: 185500 },
+	{ no: 10, type: "Бошқалар", number: 11, payment: 54000, paid: 53000 },
+	{ no: 11, type: "Ердан маҳсулот сотиш", number: 27, payment: 142000, paid: 140000 },
+	{ no: 12, type: "Омборхона", number: 6, payment: 101000, paid: 99000 },
+	{
+		no: 13,
+		type: "Халқ ижодкорлиги, халқ ҳунармандчилиги ва косибчилик",
+		number: 13,
+		payment: 88000,
+		paid: 87000,
+	},
+];
+
+export const invoicesData = [
+	{
+		id: 1,
+		invoiceNumber: "INV-001",
+		period: "2025-07",
+		createdAt: "2025-08-01",
+		amount: 150000,
+	},
+	{
+		id: 2,
+		invoiceNumber: "INV-002",
+		period: "2025-08",
+		createdAt: "2025-08-01",
+		amount: 245000,
+	},
+	{
+		id: 3,
+		invoiceNumber: "INV-003",
+		period: "2025-08",
+		createdAt: "2025-08-01",
+		amount: 198000,
+	},
+];
