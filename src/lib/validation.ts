@@ -40,8 +40,11 @@ export const addStallSchema = z.object({
 });
 
 export const addServiceSchema = z.object({
-  serviceNumber: z.number({ required_error: "Pақами керак" }),
-  serviceType: z.string().min(1, "Xizmat turi керак"),
-  quantity: z.number({ required_error: "Сони керак" }),
-  paidAmount: z.number({ required_error: "To'langan сумма керак" }),
-})
+  serviceNumber: z
+    .number({ required_error: "To‘ldirilishi shart", invalid_type_error: "Faqat raqam bo‘lishi kerak" }),
+  serviceType: z.string().min(1, "To‘ldirilishi shart"),
+  quantity: z
+    .number({ required_error: "To‘ldirilishi shart", invalid_type_error: "Faqat raqam bo‘lishi kerak" }),
+  paidAmount: z
+    .number({ required_error: "To‘ldirilishi shart", invalid_type_error: "Faqat raqam bo‘lishi kerak" }),
+});

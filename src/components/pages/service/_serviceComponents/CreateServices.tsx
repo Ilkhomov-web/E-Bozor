@@ -33,9 +33,17 @@ const CreateServices = () => {
     });
 
     const submit = (values: z.infer<typeof addServiceSchema>) => {
-        console.log("Form qiymatlari:", values)
-        form.reset()
-    }
+        const parsed = {
+            ...values,
+            serviceNumber: Number(values.serviceNumber),
+            quantity: Number(values.quantity),
+            paidAmount: Number(values.paidAmount),
+        };
+
+        console.log("Form qiymatlari:", parsed);
+        form.reset();
+    };
+
     return (
         <DialogContent className="p-0 overflow-hidden !max-w-[1228px] w-full">
             <VisuallyHidden>
@@ -63,11 +71,15 @@ const CreateServices = () => {
                                         <FormLabel>Pақами:</FormLabel>
                                         <FormControl>
                                             <Input
-                                                type="number"
+                                                type="text"
                                                 inputMode="numeric"
-                                                value={field.value ?? ""}
+                                                {...field}
+                                                value={field.value?.toString() ?? ""}
                                                 onChange={(e) => {
-                                                    field.onChange(Number(e.target.value));
+                                                    const value = e.target.value;
+                                                    if (/^\d*$/.test(value)) {
+                                                        field.onChange(value === "" ? 0 : Number(value));
+                                                    }
                                                 }}
                                                 className={cn(
                                                     "flex items-center max-w-[80px] border border-[#adbccb] mb-7 rounded-[3px] !text-[16px] !px-3  focus:outline-none focus:ring-0 focus:ring-transparent shadow-none h-[43px]",
@@ -109,15 +121,16 @@ const CreateServices = () => {
                                         <FormLabel>Soni:</FormLabel>
                                         <FormControl>
                                             <Input
-                                                type="number"
+                                                type="text"
                                                 inputMode="numeric"
+                                                {...field}
+                                                value={field.value?.toString() ?? ""}
                                                 onChange={(e) => {
                                                     const value = e.target.value;
-                                                    field.onChange(
-                                                        value === "" ? undefined : Number(value)
-                                                    );
+                                                    if (/^\d*$/.test(value)) {
+                                                        field.onChange(value === "" ? 0 : Number(value));
+                                                    }
                                                 }}
-                                                value={field.value}
                                                 className={cn(
                                                     "flex items-center border border-[#adbccb] mb-7 bg-white rounded-[3px] !text-[16px] !px-3  focus:outline-none focus:ring-0 focus:ring-transparent shadow-none h-[43px]",
                                                     form.formState.errors.quantity &&
@@ -137,15 +150,16 @@ const CreateServices = () => {
                                         <FormLabel>To'langan:</FormLabel>
                                         <FormControl>
                                             <Input
-                                                type="number"
+                                                type="text"
                                                 inputMode="numeric"
+                                                {...field}
+                                                value={field.value?.toString() ?? ""}
                                                 onChange={(e) => {
                                                     const value = e.target.value;
-                                                    field.onChange(
-                                                        value === "" ? undefined : Number(value)
-                                                    );
+                                                    if (/^\d*$/.test(value)) {
+                                                        field.onChange(value === "" ? 0 : Number(value));
+                                                    }
                                                 }}
-                                                value={field.value}
                                                 className={cn(
                                                     "flex items-center border border-[#adbccb] mb-7 bg-white rounded-[3px] !text-[16px] !px-3  focus:outline-none focus:ring-0 focus:ring-transparent shadow-none h-[43px]",
                                                     form.formState.errors.paidAmount &&
