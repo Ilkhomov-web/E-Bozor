@@ -1,5 +1,9 @@
-import { Plus } from 'lucide-react'
+import { CirclePlus, Plus } from 'lucide-react'
 import { FilterCalendar } from './FilterCalendar'
+import { Dialog, DialogTrigger } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import CreateShelf from '../../stall/stalls/CreateShelf'
+import CreateServices from './CreateServices'
 
 const FilterServices = () => {
 	return (
@@ -8,10 +12,15 @@ const FilterServices = () => {
 				<FilterCalendar />
 				<FilterCalendar />
 			</div>
-			<button className='flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer'>
-				<Plus size={16} />
-				Янги қатор қўшиш
-			</button>
+			<Dialog>
+				<DialogTrigger asChild>
+					<Button className="h-9 flex items-center" variant={"link"}>
+						<CirclePlus />
+						<p className="mt-[-2px]">қўшиш</p>
+					</Button>
+				</DialogTrigger>
+				<CreateServices />
+			</Dialog>
 		</div>
 	)
 }

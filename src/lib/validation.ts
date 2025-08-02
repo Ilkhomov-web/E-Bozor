@@ -38,3 +38,10 @@ export const addStallSchema = z.object({
   activety: z.string(),
   stallNumber: z.number(),
 });
+
+export const addServiceSchema = z.object({
+  serviceNumber: z.number({ required_error: "Pақами керак" }),
+  serviceType: z.string().min(1, "Xizmat turi керак"),
+  quantity: z.number({ required_error: "Сони керак" }),
+  paidAmount: z.number({ required_error: "To'langan сумма керак" }),
+})
