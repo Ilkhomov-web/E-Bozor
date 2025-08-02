@@ -88,3 +88,7 @@
 .bg-gradient-to-tr {
 	background-image: linear-gradient(to top right, #43a047, #66bb6a);
 }
+
+th {
+	color: black;
+}

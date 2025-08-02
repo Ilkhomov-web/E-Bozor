@@ -1,7 +1,6 @@
 "use client";
 import { Container } from "@/components/Container";
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
 import MarketMenu from "@/components/MarketMenu";
 import FilterController from "@/components/FilterController";
 import FilterRow from "@/components/FilterRow";
@@ -24,7 +23,7 @@ const Home = () => {
 	);
 	const [selectedPeriod, setSelectedPeriod] = useState<
 		"daily" | "monthly" | "yearly"
-	>("daily");
+	>("monthly");
 
 	return (
 		<div>
