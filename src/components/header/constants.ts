@@ -1,7 +1,7 @@
-import { Folder, Home, Map } from 'lucide-react'
+import { Store, Banknote, MapPin } from 'lucide-react'
 
 export const sidebar = [
-	{ link: '/', name: 'Markets', icon: Folder },
-	{ link: '/payment', name: 'Payment', icon: Home },
-	{ link: '/map', name: 'Map', icon: Map },
+	{ link: '/', name: 'Markets', icon: Store },
+	{ link: '/payment', name: 'Payment', icon: Banknote },
+	{ link: '/map', name: 'Map', icon: MapPin },
 ]
