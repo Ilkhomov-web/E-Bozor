@@ -5,6 +5,8 @@ import { useLocale } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { ChevronDown, Globe } from "lucide-react"
+import { Languages } from "./pages/constants"
+import Image from "next/image"
 
 const LanguageSwitcher = () => {
   const router = useRouter()
@@ -23,20 +25,8 @@ const LanguageSwitcher = () => {
     router.refresh()
   }
 
-  const languages = [
-    {
-      code: "uz",
-      name: "Ўзбекча",
-      flag: "🇺🇿",
-    },
-    {
-      code: "ru",
-      name: "Русский",
-      flag: "🇷🇺",
-    },
-  ]
 
-  const currentLang = languages.find((lang) => lang.code === locale)
+  const currentLang = Languages.find((lang) => lang.code === locale)
 
   return (
     <DropdownMenu>
@@ -55,17 +45,17 @@ const LanguageSwitcher = () => {
         className="w-32 bg-white border border-gray-200 shadow-lg rounded-md p-1"
         sideOffset={4}
       >
-        {languages.map((language) => (
+        {Languages.map((language) => (
           <DropdownMenuItem
             key={language.code}
             onClick={() => changeLanguage(language.code)}
-            className={`flex items-center gap-3 px-3 py-2 rounded-sm cursor-pointer transition-colors duration-150 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-sm cursor-pointer transition-colors duration-150 ${
               locale === language.code
                 ? "bg-gray-100 text-gray-900 font-medium"
                 : "text-gray-700 hover:bg-gray-50 hover:text-gray-900"
             }`}
           >
-            <span className="text-base">{language.flag}</span>
+            <Image src={language.flag} alt={language.code} width={20} height={18} />
             <span className="text-sm">{language.name}</span>
           </DropdownMenuItem>
         ))}

@@ -428,3 +428,16 @@ export const invoicesData = [
 		amount: 198000,
 	},
 ];
+
+export const Languages = [
+  {
+    code: "uz",
+    name: "O'zbekcha",
+    flag: "/icon/uzbekistan.png",
+  },
+  {
+    code: "ru",
+    name: "Русский",
+    flag: "/icon/russia.png",
+  },
+]

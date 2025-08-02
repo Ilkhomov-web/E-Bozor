@@ -1,4 +1,4 @@
-import ServiceSlugComponent from '@/components/pages/service/_serviceComponents/_serviceSlugComponents/serviceSlugComponent'
+import ServiceSlugComponent from '@/components/pages/service/_serviceComponents/serviceSlugComponent'
 import React from 'react'
 
 const ServiceItemPage = () => {
