@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import { sidebar } from './header/constants'
 import { Button } from './ui/button'
 import { LogOut } from 'lucide-react'
-import { Separator } from '@radix-ui/react-select'
+import { Separator } from './ui/separator'
 
 const SideBar = () => {
 	const pathname = usePathname()

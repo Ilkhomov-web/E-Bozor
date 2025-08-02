@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { LogOut, Edit, Save, X } from "lucide-react"
+import { Separator } from "@/components/ui/separator"
 
 export default function ProfileComponent() {
     const [isProfileOpen, setIsProfileOpen] = useState(false)
@@ -29,7 +30,7 @@ export default function ProfileComponent() {
 
     return (
         <>
-            <header className="w-full bg-white border-b border-gray-200 ">
+            <header className="w-full border-gray-200 ">
                 <div className="max-w-7xl mx-auto flex items-center justify-between">
                     {/* Right side - Language selector and Profile */}
                     <div className="flex items-center space-x-4">
@@ -53,7 +54,7 @@ export default function ProfileComponent() {
                             <SheetContent side="right" className="w-[320px] p-0 bg-white">
                                 <div className="h-full flex flex-col">
                                     {/* Header */}
-                                    <SheetHeader className="px-6 py-4 border-b bg-gradient-to-r from-slate-50 to-gray-50">
+                                    <SheetHeader className="px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-slate-50 to-gray-50">
                                         <SheetTitle className="text-left">Profile</SheetTitle>
                                     </SheetHeader>
 
@@ -132,17 +133,18 @@ export default function ProfileComponent() {
 
                                         {/* Sign Out Button */}
                                         {!isEditing && (
-                                            <div className="px-6 py-6 border-t bg-gray-50">
+                                            <div className="m-4 mt-auto">
+                                                <Separator className="mb-4" />
                                                 <Button
-                                                    variant="outline"
-                                                    className="w-full justify-center h-12 text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300 bg-white shadow-sm"
+                                                    variant="ghost"
+                                                    className="w-full justify-center gap-3 text-red-600 hover:text-red-700 hover:bg-red-100 transition-colors duration-200 font-medium"
                                                     onClick={() => {
                                                         console.log("Signing out...")
                                                         setIsProfileOpen(false)
                                                     }}
                                                 >
-                                                    <LogOut className="w-5 h-5 mr-2" />
-                                                    Sign Out
+                                                    <LogOut size={18} />
+                                                    <span>Logout</span>
                                                 </Button>
                                             </div>
                                         )}
