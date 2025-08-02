@@ -1,7 +1,15 @@
+"use client";
 import React from "react";
 import { shopsData } from "../../constants";
+import { useRouter } from "next/navigation";
 
-const TableBody = () => {
+type Props = "shop" | "another-shop";
+
+const TableBody = ({ type }: { type: Props }) => {
+	const router = useRouter();
+	const handleSeller = (value: string) => {
+		router.push(`/market/shops/${value}`);
+	};
 	return (
 		<tbody>
 			{shopsData.map((item, i) => (
@@ -18,8 +26,17 @@ const TableBody = () => {
 					<td className="border border-gray-200 px-3 py-2 text-center">
 						{item[3]}
 					</td>
-					<td className="border border-gray-200 px-3 py-2  text-blue-600 underline">
-						<span className="cursor-pointer">{item[4]}</span>
+					<td className="border border-gray-200 px-3 py-2">
+						{type === "shop" ? (
+							<span
+								onClick={() => handleSeller(item[4])}
+								className="cursor-pointer text-blue-600 underline"
+							>
+								{item[4]}
+							</span>
+						) : (
+							item[4]
+						)}
 					</td>
 					<td className="border border-gray-200 px-3 py-2 text-center">
 						{item[5]}
