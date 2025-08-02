@@ -74,18 +74,3 @@ export default async function RootLayout({
 		</html>
 	)
 }
-
-// export async function generateMetadata({
-// 	params,
-// }: {
-// 	params: { locale: string }
-// }): Promise<Metadata> {
-// 	const { locale } = await params
-// 	const t = await getTranslations({ locale, namespace: 'Metadata' })
-
-// 	return {
-// 		title: t('title'),
-// 		description: t('description'),
-// 		keywords: t('keywords'),
-// 	}
-// }
