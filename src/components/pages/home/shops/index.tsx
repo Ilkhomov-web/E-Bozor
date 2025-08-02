@@ -31,7 +31,7 @@ const Shops = () => {
 					<div className="overflow-auto h-[420px] p-6">
 						<table className="w-full border-collapse border border-gray-200">
 							<TableHeader />
-							<TableBody />
+							<TableBody type="shop" />
 						</table>
 					</div>
 				</div>

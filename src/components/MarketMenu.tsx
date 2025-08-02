@@ -9,14 +9,14 @@ const MarketMenu = () => {
 	return (
 		<div className="flex justify-between items-center border-border border-b">
 			{marketLinks.map((link) => {
-				const active = path === link.href;
+				const active = path === '/stall' ? '/stall' : path === '/service' ? '/service' : '/market';
 				return (
 					<Link
 						href={link.href}
 						key={link.href}
 						className={`text-center border-border w-full py-2  hover:bg-white ${
 							link.className
-						} ${active ? "bg-white" : "bg-bg"}`}
+						} ${active === link.href ? "bg-white" : "bg-bg"}`}
 					>
 						{link.name}
 					</Link>
