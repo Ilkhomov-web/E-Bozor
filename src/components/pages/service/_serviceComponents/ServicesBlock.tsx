@@ -4,6 +4,10 @@ import { Container } from "@/components/Container";
 import FilterServices from "./FilterServices";
 import { serviceData } from "../../constants";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar22 } from "@/components/ui/date-picker";
 
 
 const ServicesBlock = () => {
@@ -16,6 +20,19 @@ const ServicesBlock = () => {
   const handleSlugNavigation = (slug: string) => {
     const params = new URLSearchParams(window.location.search);
     router.push(`/service/${slug}?${params.toString()}`);
+  };
+
+  const [current, setCurrent] = useState<Date | undefined>(new Date())
+  const [compared, setCompared] = useState<Date | undefined>(new Date())
+
+  const changeDate = (days: number, date: Date | undefined, type: string) => {
+    const newDate = date ? new Date(date) : new Date();
+    newDate.setDate(newDate.getDate() + days);
+    if (type === "current") {
+      setCurrent(newDate);
+    } else if (type === "compared") {
+      setCompared(newDate);
+    }
   };
 
   return (
@@ -85,6 +102,54 @@ const ServicesBlock = () => {
             </tfoot>
           </table>
         </div>
+
+
+      </div>
+      <div className='bg-white rounded-lg border border-border  p-6'>
+        <div className="flex gap-2">
+          <div>
+            <p>сана</p>
+            <div className="flex border border-border rounded-sm overflow-hidden">
+              <Button
+                onClick={() => changeDate(-1, current, "current")}
+                className="rounded-none"
+                variant={"secondary"}
+              >
+                <ChevronLeft />
+              </Button>
+              <Calendar22 date={current} setDate={setCurrent} />
+              <Button
+                onClick={() => changeDate(1, current, "current")}
+                className="rounded-none"
+                variant={"secondary"}
+              >
+                <ChevronRight />
+              </Button>
+            </div>
+          </div>
+
+          <div>
+            <p>таққослаш санаси</p>
+            <div className="flex border border-border rounded-sm overflow-hidden">
+              <Button
+                onClick={() => changeDate(-1, compared, "compared")}
+                className="rounded-none"
+                variant={"secondary"}
+              >
+                <ChevronLeft />
+              </Button>
+              <Calendar22 date={compared} setDate={setCompared} />
+              <Button
+                onClick={() => changeDate(1, compared, "compared")}
+                className="rounded-none"
+                variant={"secondary"}
+              >
+                <ChevronRight />
+              </Button>
+            </div>
+          </div>
+        </div>
+
       </div>
     </Container>
   );

@@ -22,7 +22,7 @@ export default function Header() {
 				return [
 					{ label: 'Tula', link: '/' },
 					{ label: 'Shop', link: '/' },
-				]
+				]  
 		}
 	}
 	return (
