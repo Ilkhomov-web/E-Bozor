@@ -4,16 +4,19 @@ type PeriodType = "daily" | "monthly" | "yearly";
 interface Props {
   selectedPeriod: PeriodType;
   setSelectedPeriod: React.Dispatch<React.SetStateAction<PeriodType>>;
+  type?: string
 }
 
 const FilterController: React.FC<Props> = ({
   selectedPeriod,
   setSelectedPeriod,
+  type
 }) => {
   return (
     <div className="flex items-center justify-between gap-4 p-6 border-b border-border">
       <div className="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
-        <button
+        {!type && (
+			<button
           onClick={() => {
             setSelectedPeriod("daily");
           }}
@@ -25,6 +28,7 @@ const FilterController: React.FC<Props> = ({
         >
           кунлик
         </button>
+		)}
         <button
           onClick={() => {
             setSelectedPeriod("monthly");

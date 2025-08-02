@@ -28,12 +28,13 @@ const Home = () => {
 
 	return (
 		<div>
-			<MarketMenu/>
+			<MarketMenu />
 			<Container>
 				<div className="border border-border rounded-lg my-6">
 					<FilterController
 						selectedPeriod={selectedPeriod}
 						setSelectedPeriod={setSelectedPeriod}
+						type="market"
 					/>
 					{/* table start */}
 					<div className="overflow-x-auto p-6">
@@ -61,7 +62,7 @@ const Home = () => {
 				/>
 			</Container>
 		</div>
-	)
+	);
 };
 
 export default Home;

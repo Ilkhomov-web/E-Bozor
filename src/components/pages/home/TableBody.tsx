@@ -1,8 +1,11 @@
+'use client'
 import React from "react";
 import { marketBlockData } from "../constants";
 import { Edit, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const TableBody = () => {
+	const router = useRouter()
 
 	const total = {
 		jami_savdo_shahobchalari_soni: marketBlockData.reduce((a,b) => a+ b.jami_savdo_shahobchalari_soni, 0),
@@ -18,6 +21,14 @@ const TableBody = () => {
 		tolanmagan_foizi: marketBlockData.reduce((a,b) => a+ b.tolanmagan.foiz, 0),
 	}
 
+	const handleSelectStall = (value: string) => {
+		if(value === "Do'konlar") {
+			router.push(`/market/shops`)
+		} else {
+			router.push(`/market/another-shops`)
+		}
+	}
+
 	return (
 		<tbody>
 			{marketBlockData.map((row, i) => (
@@ -26,7 +37,12 @@ const TableBody = () => {
 						{i}
 					</td>
 					<td className="border border-gray-200 px-3 py-2 text-left">
-						{row.nomi}
+						<span
+							onClick={() => handleSelectStall(row.nomi)}
+							className="underline cursor-pointer decoration-1"
+						>
+							{row.nomi}
+						</span>
 					</td>
 					<td className="border border-gray-200 px-3 py-2 text-center">
 						{row.jami_savdo_shahobchalari_soni}

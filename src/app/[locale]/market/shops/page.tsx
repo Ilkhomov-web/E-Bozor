@@ -1,11 +1,12 @@
-import React from 'react'
+import Shops from "@/components/pages/home/shops";
+import React from "react";
 
 const ShopPage = () => {
-  return (
-	<div>
-	  
-	</div>
-  )
-}
+	return (
+		<div>
+			<Shops />
+		</div>
+	);
+};
 
-export default ShopPage
+export default ShopPage;
