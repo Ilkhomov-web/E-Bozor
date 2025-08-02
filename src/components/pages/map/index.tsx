@@ -37,9 +37,9 @@ const Map = () => {
   };
 
   return (
-    <div className="p-4">
+    <div>
       <div
-        className="rounded-2xl shadow-md border p-4 w-full h-[500px] overflow-hidden relative"
+        className="rounded-2xl shadow-md  p-4 w-full h-[500px] overflow-hidden relative"
         ref={containerRef}
         onWheel={handleWheel}
         onMouseDown={handleMouseDown}
