@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { Breadcrumb } from '../Breadcrumb'
 import LanguageSwitcher from '../LanguageSwitcher'
+import ProfileComponent from './_headerComponents/profileComponent'
 
 export default function Header() {
 	const pathname = usePathname()
@@ -22,7 +23,7 @@ export default function Header() {
 				return [
 					{ label: 'Tula', link: '/' },
 					{ label: 'Shop', link: '/' },
-				]
+				]  
 		}
 	}
 	return (
@@ -34,9 +35,7 @@ export default function Header() {
 			<div className='flex items-center gap-4'>
 				<LanguageSwitcher />
 
-				<div className='flex items-center justify-center min-w-5 min-h-5 rounded-full'>
-					S
-				</div>
+				<ProfileComponent />
 			</div>
 		</header>
 	)

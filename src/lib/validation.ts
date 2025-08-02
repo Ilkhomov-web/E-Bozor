@@ -38,3 +38,13 @@ export const addStallSchema = z.object({
   activety: z.string(),
   stallNumber: z.number(),
 });
+
+export const addServiceSchema = z.object({
+  serviceNumber: z
+    .number({ required_error: "To‘ldirilishi shart", invalid_type_error: "Faqat raqam bo‘lishi kerak" }),
+  serviceType: z.string().min(1, "To‘ldirilishi shart"),
+  quantity: z
+    .number({ required_error: "To‘ldirilishi shart", invalid_type_error: "Faqat raqam bo‘lishi kerak" }),
+  paidAmount: z
+    .number({ required_error: "To‘ldirilishi shart", invalid_type_error: "Faqat raqam bo‘lishi kerak" }),
+});
