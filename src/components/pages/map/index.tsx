@@ -37,7 +37,7 @@ const Map = () => {
   };
 
   return (
-    <div>
+    <div style={{ height: "600px" }}>
       <div
         className="rounded-2xl shadow-md  p-4 w-full h-[500px] overflow-hidden relative"
         ref={containerRef}
@@ -46,7 +46,10 @@ const Map = () => {
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
-        style={{ cursor: isDragging ? "grabbing" : "grab" }}
+        style={{
+          cursor: isDragging ? "grabbing" : "grab",
+          height: "600px",
+        }}
       >
         <div
           ref={contentRef}
