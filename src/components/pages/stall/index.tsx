@@ -30,14 +30,14 @@ const Stall = () => {
 		<div>
 			<MarketMenu/>
 			<Container>
-				<div className="border border-border rounded-lg my-6">
+				<div className="md:border border-border md:rounded-lg md:my-6">
 					<FilterController
 						selectedPeriod={selectedPeriod}
 						setSelectedPeriod={setSelectedPeriod}
 					/>
 					{/* table start */}
-					<div className="overflow-x-auto p-6">
-						<table className="w-full border-collapse border border-gray-200">
+					<div className="overflow-x-auto md:p-6">
+						<table className="w-full border-collapse md:border border-gray-200">
 							<TableHeader />
 							<TableBody />
 						</table>

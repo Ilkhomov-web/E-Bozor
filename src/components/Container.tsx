@@ -11,5 +11,5 @@ export const Container = ({
 	className?: ClassValue
 	children: ReactNode
 }) => {
-	return <div className={cn('h-full w-full px-8', className)}>{children}</div>
+	return <div className={cn('h-full w-full md:px-8', className)}>{children}</div>
 }

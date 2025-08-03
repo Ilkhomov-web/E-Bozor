@@ -14,7 +14,7 @@ const MarketMenu = () => {
 					<Link
 						href={link.href}
 						key={link.href}
-						className={`text-center border-border w-full py-2  hover:bg-white ${
+						className={`text-center text-sm md:text-lg border-border w-full py-2  hover:bg-white ${
 							link.className
 						} ${active === link.href ? "bg-white" : "bg-bg"}`}
 					>

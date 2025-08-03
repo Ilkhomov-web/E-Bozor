@@ -30,7 +30,7 @@ export default function ProfileComponent() {
 
     return (
         <>
-            <header className="w-full border-gray-200 ">
+            <header className="w-full  ">
                 <div className="max-w-7xl mx-auto flex items-center justify-between">
                     {/* Right side - Language selector and Profile */}
                     <div className="flex items-center space-x-4">
@@ -38,17 +38,23 @@ export default function ProfileComponent() {
                         {/* Profile Sheet Trigger */}
                         <Sheet open={isProfileOpen} onOpenChange={setIsProfileOpen}>
                             <SheetTrigger asChild>
-                                <Button variant="ghost" size="sm" className="relative hover:bg-gray-100 rounded-full p-2">
-                                    <Avatar className="w-8 h-8">
-                                        <AvatarImage src="/avatars/avatar-s.png" alt="Profile" />
-                                        <AvatarFallback className="bg-gray-100 text-gray-700 text-sm">
+                                <div className="p-1 rounded-full cursor-pointer hover:bg-transparent focus:outline-none">
+                                    <Avatar className="w-8 h-8 relative z-10">
+                                        <AvatarImage
+                                            src="/avatars/avatar-s.png"
+                                            alt="Profile"
+                                            className="z-10"
+                                        />
+                                        <AvatarFallback
+                                            className="bg-gray-100 text-gray-700 text-sm absolute inset-0 z-0 pointer-events-none"
+                                        >
                                             {userData.name
                                                 .split(" ")
                                                 .map((n) => n[0])
                                                 .join("")}
                                         </AvatarFallback>
                                     </Avatar>
-                                </Button>
+                                </div>
                             </SheetTrigger>
 
                             <SheetContent side="right" className="w-[320px] p-0 bg-white">

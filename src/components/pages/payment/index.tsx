@@ -34,9 +34,9 @@ const Payment = () => {
   return (
     <div className="text-black">
       <div className="flex items-center justify-center">
-        <div className="bg-bg max-w-[458px] w-full my-6 shadow rounded-[16px] p-4">
+        <div className="bg-bg max-w-[458px] w-full md:my-6 shadow rounded-[16px] p-4">
           <h3 className="text-[24px] font-semibold">Тўлов қўшиш</h3>
-          <div className="bg-white p-1 rounded-[16px] flex justify- mt-5">
+          <div className="bg-white p-1 rounded-[16px] flex mt-5 overflow-x-auto">
             <Button
               onClick={() => handleSelectPayment("dukon")}
               className={`rounded-[16px] flex-1 h-[41px] bg-transparent shadow-none hover:bg-transparent transition-colors cursor-pointer ${

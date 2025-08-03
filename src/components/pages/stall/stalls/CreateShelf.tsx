@@ -31,11 +31,26 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 const CreateShelf = () => {
   const form = useForm<z.infer<typeof addStallSchema>>({
     resolver: zodResolver(addStallSchema),
+    defaultValues: {
+      activety: '',
+      jshr: 0,
+      name: '',
+      number: 0,
+      productType: '',
+      stallNumber: 0
+    }
   });
 
-  const submit = (values: any) => {
-    console.log(values);
-    form.reset();
+  const submit = (values: z.infer<typeof addStallSchema>) => {
+    const parsed = {
+            ...values,
+            jshr: Number(values.jshr),
+            number: Number(values.number),
+            stallNumber: Number(values.stallNumber),
+        };
+
+        console.log("Form qiymatlari:", parsed);
+        form.reset();
   };
   return (
     <DialogContent className="p-0 overflow-hidden !max-w-[1228px] w-full">
@@ -64,19 +79,20 @@ const CreateShelf = () => {
                     <FormLabel>Pақами:</FormLabel>
                     <FormControl>
                       <Input
-                        type="number"
+                        type="text"
                         inputMode="numeric"
+                        {...field}
+                        value={field.value?.toString() ?? ""}
                         onChange={(e) => {
                           const value = e.target.value;
-                          field.onChange(
-                            value === "" ? undefined : Number(value)
-                          );
+                          if (/^\d*$/.test(value)) {
+                            field.onChange(value === "" ? 0 : Number(value));
+                          }
                         }}
-                        value={field.value}
                         className={cn(
                           "flex items-center max-w-[80px] border border-[#adbccb] mb-7 rounded-[3px] !text-[16px] !px-3  focus:outline-none focus:ring-0 focus:ring-transparent shadow-none h-[43px]",
                           form.formState.errors.number &&
-                            "!border !border-red-500 mb-0"
+                          "!border !border-red-500 mb-0"
                         )}
                       />
                     </FormControl>
@@ -96,7 +112,7 @@ const CreateShelf = () => {
                         className={cn(
                           "flex items-center w-[300px] border border-[#adbccb] mb-7 bg-white rounded-[3px] !text-[16px] !px-3  focus:outline-none focus:ring-0 focus:ring-transparent shadow-none h-[43px]",
                           form.formState.errors.name &&
-                            "!border !border-red-500 mb-0"
+                          "!border !border-red-500 mb-0"
                         )}
                         {...field}
                       />
@@ -113,19 +129,20 @@ const CreateShelf = () => {
                     <FormLabel>эгаси СТИР/ПИНФЛ:</FormLabel>
                     <FormControl>
                       <Input
-                        type="number"
+                        type="text"
                         inputMode="numeric"
+                        {...field}
+                        value={field.value?.toString() ?? ""}
                         onChange={(e) => {
                           const value = e.target.value;
-                          field.onChange(
-                            value === "" ? undefined : Number(value)
-                          );
+                          if (/^\d*$/.test(value)) {
+                            field.onChange(value === "" ? 0 : Number(value));
+                          }
                         }}
-                        value={field.value}
                         className={cn(
                           "flex items-center border border-[#adbccb] mb-7 bg-white rounded-[3px] !text-[16px] !px-3  focus:outline-none focus:ring-0 focus:ring-transparent shadow-none h-[43px]",
                           form.formState.errors.jshr &&
-                            "!border !border-red-500 mb-0"
+                          "!border !border-red-500 mb-0"
                         )}
                       />
                     </FormControl>
@@ -148,7 +165,7 @@ const CreateShelf = () => {
                           className={cn(
                             "flex items-center w-[150px] border-[#adbccb] mb-7 bg-white rounded-[3px] min-h-[43px] py-2 px-3 focus:outline-none cursor-pointer",
                             form.formState.errors.productType &&
-                              "border border-red-500 mb-0"
+                            "border border-red-500 mb-0"
                           )}
                         >
                           <SelectValue placeholder="Блокни танланг" />
@@ -181,7 +198,7 @@ const CreateShelf = () => {
                           className={cn(
                             "flex items-center w-[150px] border-[#adbccb] mb-7 bg-white rounded-[3px] min-h-[43px] py-2 px-3 focus:outline-none cursor-pointer",
                             form.formState.errors.activety &&
-                              "border border-red-500 mb-0"
+                            "border border-red-500 mb-0"
                           )}
                         >
                           <SelectValue placeholder="Блокни танланг" />
@@ -204,19 +221,20 @@ const CreateShelf = () => {
                     <FormLabel>тартиб рақами:</FormLabel>
                     <FormControl>
                       <Input
-                        type="number"
+                        type="text"
                         inputMode="numeric"
+                        {...field}
+                        value={field.value?.toString() ?? ""}
                         onChange={(e) => {
                           const value = e.target.value;
-                          field.onChange(
-                            value === "" ? undefined : Number(value)
-                          );
+                          if (/^\d*$/.test(value)) {
+                            field.onChange(value === "" ? 0 : Number(value));
+                          }
                         }}
-                        value={field.value}
                         className={cn(
                           "flex items-center border border-[#adbccb] mb-7 bg-white rounded-[3px] !text-[16px] !px-3  focus:outline-none focus:ring-0 focus:ring-transparent shadow-none h-[43px]",
                           form.formState.errors.stallNumber &&
-                            "!border !border-red-500 mb-0"
+                          "!border !border-red-500 mb-0"
                         )}
                       />
                     </FormControl>

@@ -33,7 +33,7 @@ import { currentTime } from "../../constants";
 const OtherForm = ({ handlePay }: any) => {
   const form = useForm<z.infer<typeof otherPaymentSchema>>({
     defaultValues: {
-      date: new Date(), 
+      date: new Date(),
     },
     resolver: zodResolver(otherPaymentSchema),
   });
@@ -122,13 +122,16 @@ const OtherForm = ({ handlePay }: any) => {
               <FormItem>
                 <FormControl>
                   <Input
-                    type="number"
+                    type="text"
                     inputMode="numeric"
+                    {...field}
+                    value={field.value?.toString() ?? ""}
                     onChange={(e) => {
                       const value = e.target.value;
-                      field.onChange(value === "" ? undefined : Number(value));
+                      if (/^\d*$/.test(value)) {
+                        field.onChange(value === "" ? 0 : Number(value));
+                      }
                     }}
-                    value={field.value}
                     className={cn(
                       "flex items-center bg-white rounded-[12px] !text-[16px] !px-3  focus:outline-none focus:ring-0 focus:ring-transparent shadow-none h-[43px]",
                       form.formState.errors.payment
@@ -137,7 +140,7 @@ const OtherForm = ({ handlePay }: any) => {
                     )}
                     // disabled={isLoading}
                     placeholder="Сумма (сўм)"
-                    // {...field}
+                  // {...field}
                   />
                 </FormControl>
                 <FormMessage className="text-red-500" />

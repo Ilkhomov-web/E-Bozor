@@ -50,10 +50,10 @@ const FilterRow: React.FC<Props> = ({
 	};
 
 	return (
-		<div className="bg-white rounded-lg border border-border p-6 mb-6">
-			<div className="flex gap-2">
+		<div className="bg-white md:rounded-lg border border-border md:p-6 p-2 md:mb-6 mb-2">
+			<div className="flex flex-wrap justify-center items-center md:gap-2 gap-1">
 				{selectedPeriod === "daily" && (
-					<div className="flex gap-2">
+					<div className="flex flex-wrap items-center justify-center gap-2">
 						<div>
 							<p>сана</p>
 							<div className="flex border border-border rounded-sm overflow-hidden">
@@ -99,12 +99,12 @@ const FilterRow: React.FC<Props> = ({
 				{/* current year */}
 				{(selectedPeriod === "yearly" || selectedPeriod === "monthly") && (
 					<div className="flex flex-col">
-						<label htmlFor="currentYear">йил</label>
+						<label htmlFor="currentYear" className="text-sm md:text-md">йил</label>
 						<select
 							value={currentYear}
 							onChange={(e) => setCurrentYear(Number(e.target.value))}
 							id="currentYear"
-							className="px-2 py-2 w-[150px] border border-gray-300 rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
+							className="px-2 py-2 md:w-[150px] w-[100px] border border-gray-300 rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
 						>
 							{years?.map((year) => (
 								<option key={year} value={year}>
@@ -117,12 +117,12 @@ const FilterRow: React.FC<Props> = ({
 				{/* current month */}
 				{selectedPeriod === "monthly" && (
 					<div className="flex flex-col">
-						<label htmlFor="currentMonth">ой</label>
+						<label htmlFor="currentMonth" className="text-sm md:text-md">ой</label>
 						<select
 							value={currentMonth}
 							onChange={(e) => setCurrentMonth(Number(e.target.value))}
 							id="currentMonth"
-							className="px-2 py-2 w-[150px] border border-gray-300 rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
+							className="px-2 py-2 md:w-[150px] w-[100px] border border-gray-300 rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
 						>
 							{months?.map((month, i) => (
 								<option key={i} value={month.value}>
@@ -135,12 +135,12 @@ const FilterRow: React.FC<Props> = ({
 				{/* compared year */}
 				{(selectedPeriod === "monthly" || selectedPeriod === "yearly") && (
 					<div className="flex flex-col">
-						<label htmlFor="comparedYear">таққослаш йили</label>
+						<label htmlFor="comparedYear" className="text-sm md:text-md">таққослаш йили</label>
 						<select
 							value={comparedYear}
 							onChange={(e) => setComparedYear(Number(e.target.value))}
 							id="comparedYear"
-							className="px-2 py-2 w-[150px] border border-gray-300 rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
+							className="px-2 py-2 md:w-[150px] w-[100px] border border-gray-300 rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
 						>
 							{years?.map((year) => (
 								<option key={year} value={year}>
@@ -153,12 +153,12 @@ const FilterRow: React.FC<Props> = ({
 				{/* compared month */}
 				{selectedPeriod === "monthly" && (
 					<div className="flex flex-col">
-						<label htmlFor="comparedtMonth">ой</label>
+						<label htmlFor="comparedtMonth" className="text-sm md:text-md">ой</label>
 						<select
 							value={comparedtMonth}
 							onChange={(e) => setComparedMonth(Number(e.target.value))}
 							id="comparedtMonth"
-							className="px-2 py-2 w-[150px] border border-gray-300 rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
+							className="px-2 py-2 md:w-[150px] w-[100px] border border-gray-300 rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
 						>
 							{months?.map((month, i) => (
 								<option key={i} value={month.value}>

@@ -1,7 +1,6 @@
 "use client";
 import { Container } from "@/components/Container";
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
 import MarketMenu from "@/components/MarketMenu";
 import FilterController from "@/components/FilterController";
 import FilterRow from "@/components/FilterRow";
@@ -30,15 +29,15 @@ const Home = () => {
 		<div>
 			<MarketMenu />
 			<Container>
-				<div className="border border-border rounded-lg my-6">
+				<div className="md:border border-border md:rounded-lg md:my-6">
 					<FilterController
 						selectedPeriod={selectedPeriod}
 						setSelectedPeriod={setSelectedPeriod}
 						type="market"
 					/>
 					{/* table start */}
-					<div className="overflow-x-auto p-6">
-						<table className="w-full border-collapse border border-gray-200">
+					<div className="overflow-x-auto md:p-6">
+						<table className="w-full border-collapse md:border border-gray-200">
 							<TableHeader />
 							<TableBody />
 						</table>

@@ -40,12 +40,10 @@ const Service = () => {
 		<>
 			<MarketMenu />
 
-			<Container className="py-6 space-y-6">
-				<div className="flex flex-col bg-white rounded-lg border border-border">
-
-
-					<div className="p-6 overflow-x-auto">
-						<table className="w-full border-collapse border border-gray-200 rounded-lg">
+			<Container className="md:py-6 md:space-y-6">
+				<div className="flex flex-col bg-white md:rounded-lg md:border border-border">
+					<div className="md:p-6 overflow-x-auto">
+						<table className="w-full border-collapse border border-gray-200 md:rounded-lg">
 							<thead className="bg-gray-50">
 								<tr>
 									<th className="border border-gray-200 px-3 py-2 text-center font-bold text-gray-800 text-sm">
@@ -109,8 +107,8 @@ const Service = () => {
 
 
 				</div>
-				<div className='bg-white rounded-lg border border-border  p-6'>
-					<div className="flex gap-2 flex-row items-center justify-between">
+				<div className='bg-white md:rounded-lg md:border border-border p-6'>
+					<div className="flex flex-wrap justify-center gap-2 flex-row items-center md:justify-between">
 						<div>
 							<p>сана</p>
 							<div className="flex border border-border rounded-sm overflow-hidden">
@@ -152,7 +150,7 @@ const Service = () => {
 								</Button>
 							</div>
 						</div>
-						<div className="flex ml-auto">
+						<div className="flex justify-  mt-4 md:ml-auto">
 							<Dialog>
 								<DialogTrigger asChild>
 									<Button className="h-9 flex items-center" variant={"link"}>

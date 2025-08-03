@@ -51,7 +51,7 @@ export default async function RootLayout({
 						<SideBar  className="w-72" />
 						<div className='flex-1 flex flex-col p-4 overflow-hidden'>
 							<div className='sticky top-4 z-30 w-full backdrop-blur-2xl flex justify-between items-center gap-2'>
-								<div className='bg-white rounded-lg shadow-md w-10 h-14'>
+								<div className='bg-white rounded-lg shadow-md w-10 h-14 hidden md:block'>
 									<SidebarTrigger className='w-full h-full' />
 								</div>
 								<div className='bg-white/80 border border-white/80 rounded-xl shadow-md px-4 py-3 flex-1 w-full'>

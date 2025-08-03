@@ -11,7 +11,7 @@ const ShopArchive = () => {
 					ҳисобланган ва тўланган тўловлар бўйича шахсий ҳисоб варақаси
 				</p>
 				<div className="border border-gray-200 overflow-hidden rounded-[12px] mb-9">
-					<div className="overflow-x-auto p-6">
+					<div className="overflow-x-auto md:p-6">
 						<table className="w-full border-collapse border border-gray-200">
 							<thead className="bg-gray-50">
 								<tr>
