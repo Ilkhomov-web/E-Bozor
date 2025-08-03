@@ -53,25 +53,14 @@ const TableBody = () => {
 						{item.busy}
 					</td>
 					<td className="border border-gray-200 px-3 py-2 text-center">
-						{Math.round((item.busy / item.available) * 100)}%
-					</td>
-					<td className="border border-gray-200 px-3 py-2 text-center">
 						{item.free}
 					</td>
-					<td className="border border-gray-200 px-3 py-2 text-center">
-						{Math.round((item.free / item.available) * 100)}%
-					</td>
+
 					<td className="border border-gray-200 px-3 py-2 text-center bg-green-50">
 						{item.payment}
 					</td>
 					<td className="border border-gray-200 px-3 py-2 text-center bg-green-50">
 						{item.paid}
-					</td>
-					<td className="border border-gray-200 px-3 py-2 text-center bg-green-50">
-						{Math.round((item.paid / item.payment) * 100)}%
-					</td>
-					<td className="border border-gray-200 px-3 py-2 text-center bg-red-50">
-						{"1"}
 					</td>
 					<td className="border border-gray-200 px-3 py-2 text-center bg-red-50">
 						{"2"}
@@ -101,34 +90,13 @@ const TableBody = () => {
 					{totalRow.busy}
 				</td>
 				<td className="border border-gray-200 px-3 py-2 text-center font-semibold text-gray-800">
-					{Math.floor(
-						Math.round(totalRow.busy_percentage) / shelfBlockData.length
-					)}
-					%
-				</td>
-				<td className="border border-gray-200 px-3 py-2 text-center font-semibold text-gray-800">
 					{totalRow.free}
-				</td>
-				<td className="border border-gray-200 px-3 py-2 text-center font-semibold text-gray-800">
-					{Math.floor(
-						Math.round(totalRow.free_percentage) / shelfBlockData.length
-					)}
-					%
 				</td>
 				<td className="border border-gray-200 px-3 py-2 text-center font-semibold text-gray-800 bg-green-50">
 					{totalRow.payment}
 				</td>
 				<td className="border border-gray-200 px-3 py-2 text-center font-semibold text-gray-800 bg-green-50">
 					{totalRow.paid}
-				</td>
-				<td className="border border-gray-200 px-3 py-2 text-center font-semibold text-gray-800 bg-green-50">
-					{Math.floor(
-						Math.round(totalRow.payment_percentage) / shelfBlockData.length
-					)}
-					%
-				</td>
-				<td className="border border-gray-200 px-3 py-2 text-center font-semibold text-gray-800 bg-red-50">
-					{"1"}
 				</td>
 				<td className="border border-gray-200 px-3 py-2 text-center font-semibold text-gray-800 bg-red-50">
 					{"2"}

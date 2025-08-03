@@ -50,7 +50,7 @@ const FilterRow: React.FC<Props> = ({
 	};
 
 	return (
-		<div className="bg-white md:rounded-lg border border-border md:p-6 p-2 md:mb-6 mb-2">
+		<div className="bg-white md:rounded-lg md:border border-border md:p-6 p-2 md:mb-6 mb-2">
 			<div className="flex flex-wrap justify-center items-center md:gap-2 gap-1">
 				{selectedPeriod === "daily" && (
 					<div className="flex flex-wrap items-center justify-center gap-2">

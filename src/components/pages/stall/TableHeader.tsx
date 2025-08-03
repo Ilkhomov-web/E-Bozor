@@ -17,7 +17,7 @@ const TableHeader = () => {
 					Номи
 				</th>
 				<th
-					colSpan={9}
+					colSpan={5}
 					className="border border-gray-200 px-3 py-2 text-center font-semibold text-sm"
 				>
 					10.07.2025 даги кунлик маълумот
@@ -32,13 +32,13 @@ const TableHeader = () => {
 
 			<tr>
 				<th
-					colSpan={5}
+					colSpan={3}
 					className="border border-gray-200 px-3 py-2 text-center font-semibold text-sm "
 				>
 					Сони
 				</th>
 				<th
-					colSpan={4}
+					colSpan={2}
 					className="border border-gray-200 px-3 py-2 text-center font-semibold text-sm"
 				>
 					Суммаси
@@ -86,19 +86,7 @@ const TableHeader = () => {
 					rowSpan={2}
 					className="border border-gray-200 px-3 py-2 text-center font-semibold text-sm"
 				>
-					%
-				</th>
-				<th
-					rowSpan={2}
-					className="border border-gray-200 px-3 py-2 text-center font-semibold text-sm"
-				>
 					бўш ўринлар сони
-				</th>
-				<th
-					rowSpan={2}
-					className="border border-gray-200 px-3 py-2 text-center font-semibold text-sm"
-				>
-					%
 				</th>
 				<th
 					rowSpan={2}
@@ -112,21 +100,13 @@ const TableHeader = () => {
 				>
 					амалга оширилган тўлов суммаси, минг сўм
 				</th>
-				<th
+				{/* <th
 					rowSpan={1}
 					colSpan={2}
 					className="border border-gray-200 px-3 py-2 text-center font-semibold text-sm"
 				>
 					фарқи
-				</th>
-			</tr>
-			<tr>
-				<th className="border border-gray-200 px-3 py-2 text-center font-semibold text-sm">
-					фарқи
-				</th>
-				<th className="border border-gray-200 px-3 py-2 text-center font-semibold text-sm">
-					сўмда, минг сўм
-				</th>
+				</th> */}
 			</tr>
 		</thead>
 	);
