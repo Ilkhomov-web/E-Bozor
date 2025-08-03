@@ -53,9 +53,7 @@ const TableBody = () => {
 					<td className="border border-gray-200 px-3 py-2 text-center">
 						{row.yer_maydoni_m2}
 					</td>
-					<td className="border border-gray-200 px-3 py-2 text-right">
-						{row.xizmat_tolovi}
-					</td>
+					
 					<td className="border border-gray-200 px-3 py-2 text-right font-semibold">
 						{row.shartnoma_jami_summasi}
 					</td>
@@ -65,18 +63,14 @@ const TableBody = () => {
 					<td className="border border-gray-200 px-3 py-2 text-right bg-green-50">
 						{row.tolandi.summasi}
 					</td>
-					<td className="border border-gray-200 px-3 py-2 text-center bg-green-50">
-						<span>{row.tolandi.foiz}%</span>
-					</td>
+					
 					<td className="border border-gray-200 px-3 py-2 text-center bg-red-50">
 						{row.tolanmagan.soni}
 					</td>
 					<td className="border border-gray-200 px-3 py-2 text-right bg-red-50">
 						{row.tolanmagan.summasi}
 					</td>
-					<td className="border border-gray-200 px-3 py-2 text-center bg-red-50">
-						<span>{row.tolanmagan.foiz}%</span>
-					</td>
+					
 					<td className="border border-gray-200 px-3 py-2">
 						<div className="flex gap-1">
 							<button className="p-2 text-blue-600 hover:bg-blue-50 rounded border border-gray-200">
@@ -107,9 +101,7 @@ const TableBody = () => {
 				<td className="border border-gray-200 px-3 py-2 text-center text-gray-800">
 					{total.yer_maydoni_m2}
 				</td>
-				<td className="border border-gray-200 px-3 py-2 text-right text-gray-800">
-					{total.xizmat_tolovi}
-				</td>
+				
 				<td className="border border-gray-200 px-3 py-2 text-right text-gray-800">
 					{total.shartnoma_jami_summasi}
 				</td>
@@ -119,17 +111,12 @@ const TableBody = () => {
 				<td className="border border-gray-200 px-3 py-2 text-right text-gray-800 bg-green-50">
 					{total.tolangan_summa}
 				</td>
-				<td className="border border-gray-200 px-3 py-2 text-center text-gray-800 bg-green-50">
-					{total.tolangan_foizi / marketBlockData.length}%
-				</td>
+				
 				<td className="border border-gray-200 px-3 py-2 text-center text-gray-800 bg-red-50">
 					{total.tolanmagan_soni}
 				</td>
 				<td className="border border-gray-200 px-3 py-2 text-right text-gray-800 bg-red-50">
 					{total.tolangan_summa}
-				</td>
-				<td className="border border-gray-200 px-3 py-2 text-center text-gray-800 bg-red-50">
-					{total.tolanmagan_foizi / marketBlockData.length}%
 				</td>
 				<td className="border border-gray-200 px-3 py-2"></td>
 			</tr>
