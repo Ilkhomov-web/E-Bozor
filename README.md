@@ -266,3 +266,4 @@ We welcome contributions to improve this template! Here's how you can help:
 ## 📄 License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+# E-Bozor
